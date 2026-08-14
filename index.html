@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Activity 3: Sort the Entered Array</title>
+</head>
+<body>
+
+    <h2>Array Sorting (Bubble Sort)</h2>
+    
+    <h3>Original Array</h3>
+    <p id="originalArrayText"></p>
+    <div id="originalList"></div>
+
+    <hr>
+
+    <h3>Sorted Array</h3>
+    <p id="sortedArrayText"></p>
+    <div id="sortedList"></div>
+
+    <script>
+        // Initial Unsorted Array
+        const originalArray = [64, 34, 25, 12, 22, 11, 90];
+
+        // Function to display index and value using simple text lines
+        function renderElementList(containerId, arr) {
+            const container = document.getElementById(containerId);
+            let content = "";
+            for (let i = 0; i < arr.length; i++) {
+                content += "Index " + i + ": " + arr[i] + "<br>";
+            }
+            container.innerHTML = content;
+        }
+
+        // Display original array text & details
+        document.getElementById("originalArrayText").textContent = "Array: [" + originalArray.join(", ") + "]";
+        renderElementList("originalList", originalArray);
+
+        // Copy array for manual sorting
+        let sortedArray = [...originalArray];
+
+        // Manual Bubble Sort Algorithm
+        for (let i = 0; i < sortedArray.length - 1; i++) {
+            for (let j = 0; j < sortedArray.length - 1 - i; j++) {
+                if (sortedArray[j] > sortedArray[j + 1]) {
+                    // Swap elements manually
+                    let temp = sortedArray[j];
+                    sortedArray[j] = sortedArray[j + 1];
+                    sortedArray[j + 1] = temp;
+                }
+            }
+        }
+
+        // Display sorted array text & details
+        document.getElementById("sortedArrayText").textContent = "Array: [" + sortedArray.join(", ") + "]";
+        renderElementList("sortedList", sortedArray);
+    </script>
+
+</body>
+</html>
